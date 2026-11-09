@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Maintenance History')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: layout(~{::content}, 'Maintenance')}">
+    <div th:fragment="content">
+
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Campus Maintenance Repair History</h4>
+                    <p class="text-muted small mb-0">Historical log of completed repairs, asset servicing, and actual costs incurred.</p>
+                </div>
+                <div class="bg-light p-3 rounded-3 border">
+                    <small class="text-muted d-block fw-bold">TOTAL MAINTENANCE EXPENDITURE</small>
+                    <h4 class="fw-bold text-success mb-0" th:text="'$' + ${#numbers.formatDecimal(totalCost != null ? totalCost : 0.0, 1, 2)}">$0.00</h4>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Asset / Equipment</th>
+                        <th>Location</th>
+                        <th>Issue Summary</th>
+                        <th>Repaired By</th>
+                        <th>Repair Cost</th>
+                        <th>Completion Date</th>
+                        <th>Resolution Notes</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="h : ${historyList}">
+                        <td><strong th:text="${'HIST-' + h.id}">HIST-1</strong></td>
+                        <td><span class="badge bg-primary text-white" th:text="${h.assetName}">Asset</span></td>
+                        <td th:text="${h.location}">Location</td>
+                        <td th:text="${h.issueType}">Issue</td>
+                        <td>
+                            <span th:if="${h.repairedBy != null}" th:text="${h.repairedBy.name}">Staff</span>
+                            <span th:if="${h.repairedBy == null}">N/A</span>
+                        </td>
+                        <td><strong class="text-success" th:text="'$' + ${#numbers.formatDecimal(h.repairCost != null ? h.repairCost : 0.0, 1, 2)}">$0.00</strong></td>
+                        <td th:text="${#temporals.format(h.repairDate, 'MMM dd, yyyy')}">Date</td>
+                        <td th:text="${h.resolutionSummary}">Summary</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(historyList)}">
+                        <td colspan="8" class="text-center py-4 text-muted">No repair history logs recorded yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('IT Helpdesk')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: layout(~{::content}, 'IT Helpdesk')}">
+    <div th:fragment="content">
+
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1"><i class="fa-solid fa-laptop-code text-info me-2"></i>IT Helpdesk Ticket Portal</h4>
+                    <p class="text-muted small mb-0">Wi-Fi, Computer, Network, Software, & Smart Classroom tech tickets.</p>
+                </div>
+                <a th:href="@{/ithelpdesk/create}" class="btn btn-primary-gradient rounded-pill">
+                    <i class="fa-solid fa-plus me-1"></i> Open IT Ticket
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Ticket #</th>
+                        <th>Summary</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Submitted By</th>
+                        <th>Assigned Staff</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="t : ${tickets}">
+                        <td><strong class="text-info" th:text="${t.requestNumber}">IT-101</strong></td>
+                        <td>
+                            <div class="fw-semibold" th:text="${t.title}">Title</div>
+                            <small class="text-muted" th:text="${t.location}">Location</small>
+                        </td>
+                        <td><span class="badge bg-light text-dark border" th:text="${t.assetCategory != null ? t.assetCategory : 'IT Support'}">Category</span></td>
+                        <td>
+                            <span class="badge" th:classappend="${t.priority.badgeClass}" th:text="${t.priority.displayName}">Priority</span>
+                        </td>
+                        <td th:text="${t.requester.name}">User</td>
+                        <td>
+                            <span th:if="${t.assignedStaff != null}" th:text="${t.assignedStaff.name}" class="fw-semibold text-dark">Staff</span>
+                            <span th:if="${t.assignedStaff == null}" class="text-muted fst-italic">Unassigned</span>
+                        </td>
+                        <td>
+                            <span class="badge" th:classappend="'bg-' + ${t.status.badgeColor}" th:text="${t.status.displayName}">Status</span>
+                        </td>
+                        <td>
+                            <a th:href="@{'/requests/' + ${t.id}}" class="btn btn-sm btn-outline-info rounded-pill">Manage Ticket</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(tickets)}">
+                        <td colspan="8" class="text-center py-4 text-muted">No IT helpdesk tickets recorded.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

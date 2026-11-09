@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Report Maintenance Issue')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: layout(~{::content}, 'Maintenance')}">
+    <div th:fragment="content">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                        <div>
+                            <h4 class="fw-bold mb-1"><i class="fa-solid fa-wrench text-warning me-2"></i>Smart Maintenance Reporter</h4>
+                            <p class="text-muted small mb-0">Report campus equipment breakdown or facility repair issues.</p>
+                        </div>
+                        <a th:href="@{/maintenance/history}" class="btn btn-outline-secondary rounded-pill btn-sm">
+                            <i class="fa-solid fa-clock-rotate-left me-1"></i> Repair History
+                        </a>
+                    </div>
+
+                    <form th:action="@{/maintenance/report}" th:object="${requestDto}" method="post">
+                        <!-- Asset Category Grid Selector -->
+                        <div class="mb-4">
+                            <label class="form-label text-muted small fw-bold">SELECT EQUIPMENT / ASSET CATEGORY</label>
+                            <select th:field="*{assetCategory}" class="form-select form-select-lg rounded-3 fs-6" required>
+                                <option value="" disabled selected>Choose Equipment / Area</option>
+                                <option th:each="cat : ${assetCategories}" th:value="${cat}" th:text="${cat}"></option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-semibold">ISSUE SUMMARY / TITLE</label>
+                            <input type="text" th:field="*{title}" class="form-control form-control-lg rounded-3 fs-6" placeholder="e.g. AC compressor leak in Lab 302" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-semibold">SPECIFIC LOCATION (ROOM / BLOCK)</label>
+                                <input type="text" th:field="*{location}" class="form-control form-control-lg rounded-3 fs-6" placeholder="e.g. Block C, 3rd Floor, Lab 302" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-semibold">PRIORITY</label>
+                                <select th:field="*{priority}" class="form-select form-select-lg rounded-3 fs-6" required>
+                                    <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.displayName}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-semibold">DETAILED DESCRIPTION & DAMAGE OBSERVED</label>
+                            <textarea th:field="*{description}" class="form-control rounded-3" rows="4" placeholder="Describe the physical condition or error code..." required></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a th:href="@{/dashboard}" class="btn btn-light rounded-pill px-4">Cancel</a>
+                            <button type="submit" class="btn btn-primary-gradient rounded-pill px-5">Submit Maintenance Report</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

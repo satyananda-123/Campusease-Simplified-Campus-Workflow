@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('All Requests')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: layout(~{::content}, 'Requests')}">
+    <div th:fragment="content">
+
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1"><i class="fa-solid fa-list-check text-primary me-2"></i>Campus Requests & Workflows</h4>
+                    <p class="text-muted small mb-0">Track all pending approvals, active tasks, and resolution history.</p>
+                </div>
+                <a th:href="@{/requests/create}" class="btn btn-primary-gradient rounded-pill">
+                    <i class="fa-solid fa-plus me-1"></i> Submit Request
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Req ID</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Priority</th>
+                        <th>Requester</th>
+                        <th>Assigned Staff</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="req : ${requests}">
+                        <td><strong class="text-primary" th:text="${req.requestNumber}">REQ-101</strong></td>
+                        <td>
+                            <div class="fw-semibold text-dark" th:text="${req.title}">Title</div>
+                            <small class="text-muted" th:text="${req.location}">Location</small>
+                        </td>
+                        <td><span class="badge bg-light text-dark border" th:text="${req.requestType.displayName}">Type</span></td>
+                        <td>
+                            <span class="badge" th:classappend="${req.priority.badgeClass}" th:text="${req.priority.displayName}">Priority</span>
+                        </td>
+                        <td>
+                            <div class="fw-semibold" th:text="${req.requester.name}">User</div>
+                            <small class="text-muted d-block" th:text="${req.requester.department}">Dept</small>
+                        </td>
+                        <td>
+                            <span th:if="${req.assignedStaff != null}" th:text="${req.assignedStaff.name}" class="fw-semibold text-dark">Staff</span>
+                            <span th:if="${req.assignedStaff == null}" class="text-muted fst-italic">Unassigned</span>
+                        </td>
+                        <td>
+                            <span class="badge" th:classappend="'bg-' + ${req.status.badgeColor}" th:text="${req.status.displayName}">Status</span>
+                        </td>
+                        <td th:text="${req.deadline != null ? #temporals.format(req.deadline, 'MMM dd, HH:mm') : 'N/A'}">Deadline</td>
+                        <td>
+                            <a th:href="@{'/requests/' + ${req.id}}" class="btn btn-sm btn-outline-primary rounded-pill">View & Review</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(requests)}">
+                        <td colspan="9" class="text-center py-4 text-muted">No requests found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
